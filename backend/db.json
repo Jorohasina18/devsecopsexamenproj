@@ -1,0 +1,12 @@
+{
+  "status": "healthy",
+  "version": "1.0.0",
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin",
+      "role": "DevSecOps"
+    }
+  ],
+  "contact": []
+}
