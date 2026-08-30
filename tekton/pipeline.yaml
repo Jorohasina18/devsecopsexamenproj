@@ -1,13 +1,12 @@
 apiVersion: tekton.dev/v1beta1
 kind: Pipeline
 metadata:
-  name: build-and-push-pipeline
+  name: build-frontend-pipeline
 spec:
   params:
-    - name: FRONTEND_IMAGE
+    - name: IMAGE
       type: string
-    - name: BACKEND_IMAGE
-      type: string
+      default: docker.io/joro873/flux-temps:latest
   workspaces:
     - name: shared-workspace
   tasks:
@@ -19,23 +18,8 @@ spec:
           workspace: shared-workspace
       params:
         - name: IMAGE
-          value: $(params.FRONTEND_IMAGE)
+          value: $(params.IMAGE)
         - name: DOCKERFILE
           value: Dockerfile
         - name: CONTEXT
           value: frontend
-    - name: build-backend
-      runAfter:
-        - build-frontend
-      taskRef:
-        name: kaniko-build
-      workspaces:
-        - name: source
-          workspace: shared-workspace
-      params:
-        - name: IMAGE
-          value: $(params.BACKEND_IMAGE)
-        - name: DOCKERFILE
-          value: Dockerfile
-        - name: CONTEXT
-          value: backend

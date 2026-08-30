@@ -3,9 +3,12 @@ kind: Ingress
 metadata:
   name: flux-temps-ingress
   annotations:
-    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/rewrite-target: /
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
 spec:
+  ingressClassName: nginx
   tls:
     - hosts:
         - flux-temps.local
@@ -14,17 +17,10 @@ spec:
     - host: flux-temps.local
       http:
         paths:
-          - path: /api
-            pathType: Prefix
-            backend:
-              service:
-                name: backend-service
-                port:
-                  number: 3000
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: frontend-service
+                name: flux-temps-service
                 port:
                   number: 80
